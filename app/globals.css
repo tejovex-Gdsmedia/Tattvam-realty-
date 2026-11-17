@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-montserrat), system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+
+  --shadow-soft: 0 10px 30px rgba(26, 26, 26, 0.1);
+  --shadow-gold: 0 10px 26px rgba(154, 116, 32, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #f8f6f0;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid #9a7420;
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(201, 162, 75, 0.25);
+  color: #1a1a1a;
+}
+
+/* Hero decorative backdrop — slow ambient "breathing" zoom. Plain CSS
+   (not Framer Motion) since it's a continuous, non-interactive background
+   effect; needs its own prefers-reduced-motion guard. */
+.hero-bg-pulse {
+  animation: heroBgPulse 14s ease-in-out infinite;
+}
+@keyframes heroBgPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-pulse {
+    animation: none;
+  }
+}
+
+/* About page hero (components/AboutHero.tsx) — slow ambient zoom on the
+   background glow, matching .hero-bg-pulse's pattern but more subtle
+   since this sits behind text on a plain charcoal section, not a photo. */
+.page-hero-glow-pulse {
+  animation: pageHeroGlowPulse 16s ease-in-out infinite;
+}
+@keyframes pageHeroGlowPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* Animated gradient-ring border (About page's Vision/Mission cards) — a
+   conic-gradient ring behind the card, rotating slowly, with the card's
+   own ivory background masking all but a thin ring at the edge. Falls
+   under the blanket prefers-reduced-motion rule at the bottom of this
+   file, same as every other animation here. */
+.gradient-border-spin {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.gradient-border-spin::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0%, #c9a24b 18%, transparent 36%);
+  animation: gradientBorderSpin 5s linear infinite;
+  z-index: -2;
+}
+.gradient-border-spin::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: #ffffff;
+  z-index: -1;
+}
+@keyframes gradientBorderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animated gradient sheen (About page's closing CTA band, opted in via
+   `animated` on CTABand.tsx — every other page's CTABand is untouched). */
+.cta-gradient-shift {
+  background-size: 200% 200%;
+  animation: ctaGradientShift 6s ease-in-out infinite;
+}
+@keyframes ctaGradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Custom cursor (components/CustomCursor.tsx) — only active once the
+   component confirms pointer:fine and !prefers-reduced-motion in JS, so
+   a no-JS or touch visitor keeps the native cursor by default. */
+.custom-cursor-active,
+.custom-cursor-active a,
+.custom-cursor-active button {
+  cursor: none;
+}
+.custom-cursor-active .custom-cursor-ring {
+  display: block;
+}
+
+/* Hero scroll cue — gentle bounce, killed by the blanket reduced-motion
+   rule below. */
+.hero-scroll-dot {
+  animation: heroScrollDot 1.6s ease-in-out infinite;
+}
+@keyframes heroScrollDot {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* Gold shine sweep on hover — primary buttons (components/Hero.tsx,
+   CTABand.tsx, etc). Pure CSS, clipped by overflow:hidden on the button
+   itself (already set via the `.btn-shine` consumer's own classes). */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  transform: translateX(130%);
+}
+
+/* Pulse ring — sticky Call / WhatsApp buttons (components/StickyContactBar.tsx).
+   A single box-shadow ring expands and fades, then repeats. */
+.cta-pulse-ring {
+  animation: ctaPulseRing 2.6s ease-out infinite;
+}
+@keyframes ctaPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 162, 75, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(201, 162, 75, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(201, 162, 75, 0);
+  }
+}
+
+/* Footer brand marquee — continuous scroll, inverts colour on hover
+   (components/Footer.tsx). Uses our own brand name only — no third-party
+   logos, so no "real content" caveat applies. */
+.footer-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: footerMarquee 22s linear infinite;
+}
+@keyframes footerMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.footer-marquee-group {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 207, 134, 0.5);
+  transition: color 0.4s ease, -webkit-text-stroke 0.4s ease;
+}
+.footer-marquee:hover .footer-marquee-group {
+  color: #e8cf86;
+  -webkit-text-stroke: 1px transparent;
+}
+
+/* Footer back-to-top — background wipe on hover (components/Footer.tsx). */
+.back-to-top-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.back-to-top-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #e8cf86, #c9a24b 55%, #9a7420);
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+.back-to-top-wipe:hover::before {
+  transform: translateY(0);
+}
+.back-to-top-wipe:hover {
+  color: #1a1a1a;
+}
+
+/* Global reduced-motion safety net for every plain CSS transition/animation
+   on the site (hover lifts, header shrink, FAQ icon, underline sweeps —
+   anything using Tailwind's transition-* utilities). Framer Motion's own
+   animations are handled separately via <MotionConfig reducedMotion="user">
+   in app/layout.tsx. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

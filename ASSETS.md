@@ -1,0 +1,90 @@
+# Media Assets
+
+Every photo and video below is from **Pexels** (pexels.com), downloaded directly
+into `public/media/` (no hotlinking), then compressed locally with `ffmpeg`
+before being committed. All are covered by the **Pexels License**
+(https://www.pexels.com/license/): free for commercial and non-commercial use,
+no attribution required, may be modified. Not permitted: reselling unaltered
+copies, or implying endorsement by the people/brands shown. Photographer
+attribution isn't required by the license and wasn't individually captured for
+every photo during sourcing — the source URL for each asset is given below so
+provenance can always be re-verified or attribution added if the client wants
+it anyway.
+
+None of these are final — they're tasteful placeholders matching the gold /
+charcoal / ivory brand. Swap any of them for the client's own
+photography/footage whenever it's available (see `PLACEHOLDERS.md`).
+
+## Hero video
+
+| File | Source | Notes |
+|---|---|---|
+| `public/media/hero-bg.mp4` | **Client-supplied**, not Pexels — a property-rendering clip provided directly by Tattvam Urban Realty (most recently `lib/hero .mp4`, 1280×720/24fps/7.9s with audio, 4.74MB) | Re-encoded with ffmpeg: same 1280×720 resolution (not upscaled), H.264 CRF 28, audio stream removed (muted), `+faststart`. **4.74MB → 1.5MB.** ~7.9s, loops. |
+| `public/media/hero-bg-poster.jpg` | Extracted locally from the compressed video above (frame at 00:00:01), not a separate download | JPEG, ~130KB, used as the `<video poster>` so the hero never shows a blank frame before the video is ready. |
+
+The previous Pexels sunset-skyline clip (video id 38697718) has been replaced,
+and then replaced again with a newer client-supplied clip. The raw
+client-supplied file is still sitting at `lib/hero .mp4` (note the space in
+the filename, and the wrong folder — `lib/` is TypeScript code, not assets —
+but harmless there, unused by the build); safe to delete once you've
+confirmed the compressed copy above looks right, or move it into a raw-asset
+folder outside the repo if you want to keep the uncompressed original.
+
+## "How It Works" step images
+
+| File | Step | Source |
+|---|---|---|
+| `public/media/process-1.jpg` | Share Your Need | https://www.pexels.com/photo/6643011/ |
+| `public/media/process-2.jpg` | Get Expert Guidance | https://www.pexels.com/photo/8815870/ |
+| `public/media/process-3.jpg` | Move Ahead Confidently | https://www.pexels.com/photo/33175650/ |
+
+Resized to 1000px on the long edge and re-compressed with ffmpeg (`-q:v 4`) —
+32–72KB each. These are served via a raw SVG `<image href>` (inside
+`components/ui/connoisseur-stack-interactor.tsx`'s clip-path reveal), not
+`next/image` — a masked/animated reveal like this needs to set the image
+source imperatively via `setAttribute`, which `next/image`'s component
+abstraction doesn't support. Same reasoning as the hero `<video>` tag above.
+
+## Section images
+
+| File | Used on | Source | Notes |
+|---|---|---|---|
+| `public/media/why-tattvam.jpg` | Home — "Why Tattvam" section | https://www.pexels.com/photo/8082328/ | Luxury home exterior. Resized to 1600px wide. |
+| `public/media/about.jpg` | About page | https://www.pexels.com/photo/5816300/ | Advisors reviewing documents/charts. Resized to 1600px wide. |
+
+## Service images (one per service, `/services`)
+
+| File | Service | Source |
+|---|---|---|
+| `public/media/property-consultation.jpg` | Property Consultation | https://www.pexels.com/photo/8559996/ |
+| `public/media/investment-advisory.jpg` | Investment Advisory | https://www.pexels.com/photo/8068654/ |
+| `public/media/mortgage-loan.jpg` | Mortgage & Loan | https://www.pexels.com/photo/8815843/ |
+| `public/media/business-project-finance.jpg` | Business & Project Finance | https://www.pexels.com/photo/4534504/ |
+| `public/media/doorstep-loan-consultancy.jpg` | Doorstep Loan Consultancy | https://www.pexels.com/photo/8815820/ |
+| `public/media/home-loan-assistance.jpg` | Home Loan Assistance | https://www.pexels.com/photo/4246267/ |
+
+All six resized to 1200px wide and re-compressed with ffmpeg (`-q:v 4`,
+roughly equivalent to ~80% JPEG quality) — originals ranged 160–430KB,
+all now 57–112KB.
+
+## How these are served
+
+Every image goes through `next/image` (automatic AVIF/WebP negotiation,
+responsive `srcset`, lazy-loading below the fold) rather than a plain
+`<img>`. The hero video is a plain `<video>` tag (muted, loop, playsInline,
+autoPlay, with the poster above) since `next/image`/`next/video` don't apply
+to video files — it's served as a static file from `public/`, already
+pre-compressed, so no further runtime processing happens to it.
+
+## Re-generating / replacing
+
+Source files were deleted after compression (no raw-upload folder is kept in
+the repo). To replace any asset: drop a new file at the same path in
+`public/media/`, keeping the same filename so every component that
+references it keeps working, or update the relevant `data/*.ts` / component
+if the filename changes. For a new hero video, re-run roughly:
+
+```bash
+ffmpeg -i source.mp4 -vf "scale=1920:-2,fps=30" -c:v libx264 -preset slow -crf 28 -an -movflags +faststart public/media/hero-bg.mp4
+ffmpeg -i public/media/hero-bg.mp4 -ss 00:00:02 -vframes 1 -vf "scale=1920:-2" -q:v 4 public/media/hero-bg-poster.jpg
+```
