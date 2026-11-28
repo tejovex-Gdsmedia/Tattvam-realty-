@@ -6,14 +6,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import type { LucideIcon } from "lucide-react";
 
 export type Testimonial = {
   quote: string;
   name: string;
   designation: string;
-  src: string;
+  /** Either a photo (`src`) or an `icon` — the card renders whichever is given. */
+  src?: string;
   /** Falls back to `name` if omitted — pass real descriptive alt text when available. */
   alt?: string;
+  icon?: LucideIcon;
 };
 
 /**
@@ -69,6 +72,15 @@ export const AnimatedTestimonials = ({
 
   const isActive = (index: number) => index === active;
 
+  // Only the active card and its immediate neighbours actually need their
+  // photo loaded — the rest sit fully hidden underneath it. Without this,
+  // every card in the deck (all `testimonials.length` of them) requested
+  // its full-size image on mount, even though at most one is ever visible.
+  const isNearActive = (index: number) => {
+    const diff = Math.abs(index - active);
+    return Math.min(diff, testimonials.length - diff) <= 1;
+  };
+
   useEffect(() => {
     setRotations(testimonials.map(() => Math.floor(Math.random() * 21) - 10));
     // Intentionally keyed on length, not the array reference/contents —
@@ -121,7 +133,7 @@ export const AnimatedTestimonials = ({
             <AnimatePresence>
               {testimonials.map((testimonial, index) => (
                 <motion.div
-                  key={testimonial.src}
+                  key={testimonial.src ?? testimonial.name}
                   initial={{
                     opacity: 0,
                     scale: 0.9,
@@ -143,16 +155,25 @@ export const AnimatedTestimonials = ({
                     rotate: reduceMotion ? 0 : (rotations[index] ?? 0),
                   }}
                   transition={{ duration: reduceMotion ? 0.2 : 0.4, ease: "easeInOut" }}
-                  className="absolute inset-0 origin-bottom overflow-hidden rounded-md shadow-soft"
+                  className="absolute inset-0 origin-bottom overflow-hidden rounded-md bg-brand-ivory-dim shadow-soft"
                 >
-                  <Image
-                    src={testimonial.src}
-                    alt={testimonial.alt ?? testimonial.name}
-                    fill
-                    sizes="(min-width: 768px) 40vw, 90vw"
-                    draggable={false}
-                    className="object-cover object-center"
-                  />
+                  {isNearActive(index) &&
+                    (testimonial.icon ? (
+                      <div className="flex h-full w-full items-center justify-center bg-brand-charcoal">
+                        <span className="flex h-28 w-28 items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/10">
+                          <testimonial.icon className="h-14 w-14 text-brand-gold-light" strokeWidth={1.5} aria-hidden="true" />
+                        </span>
+                      </div>
+                    ) : testimonial.src ? (
+                      <Image
+                        src={testimonial.src}
+                        alt={testimonial.alt ?? testimonial.name}
+                        fill
+                        sizes="(min-width: 768px) 40vw, 90vw"
+                        draggable={false}
+                        className="object-cover object-center"
+                      />
+                    ) : null)}
                 </motion.div>
               ))}
             </AnimatePresence>

@@ -8,28 +8,31 @@ export const SITE_URL =
 export const BRAND_NAME = "Tattvam Urban Realty";
 export const TAGLINE = "The Essence of Real Estate";
 
-// TODO: placeholder — replace with the real phone number.
-export const PHONE_DISPLAY = "+91 00000 00000";
-export const PHONE_TEL = "+910000000000";
+// Primary phone / WhatsApp
+export const PHONE_DISPLAY = "+91 77339 59711";
+export const PHONE_TEL = "+917733959711";
 
-// TODO: placeholder — replace with the real WhatsApp number.
-export const WHATSAPP_NUMBER = "910000000000";
+// Secondary phone / WhatsApp
+export const PHONE_DISPLAY_2 = "+91 97690 30033";
+export const PHONE_TEL_2 = "+919769030033";
+
+export const WHATSAPP_NUMBER = "917733959711";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
-// TODO: placeholder — replace with the real email address.
+export const WHATSAPP_NUMBER_2 = "919769030033";
+export const WHATSAPP_URL_2 = `https://wa.me/${WHATSAPP_NUMBER_2}`;
+
 export const EMAIL = "info@tattvamurbanrealty.com";
 
-// TODO: placeholder — replace with the real office address.
-export const ADDRESS = "Address line 1, City, State — PIN";
+export const ADDRESS =
+  "39/40, Rajwadi, Jambli Galli,\nNear Jain Mandir, Borivali West,\nMumbai - 400092";
 
 // TODO: placeholder — RERA registration number, once available.
 export const RERA_NUMBER = "TODO — to be added once available";
 
-// TODO: placeholder social links — replace with real profile URLs, or
-// remove the entries that don't apply.
 export const SOCIAL_LINKS = {
-  facebook: "",
-  instagram: "",
+  facebook: "https://www.facebook.com/profile.php?id=61596819953769",
+  instagram: "https://www.instagram.com/tattvamurbanrealty",
   linkedin: "",
 };
 
@@ -42,7 +45,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Projects", href: "/projects" },
+  { label: "Brands", href: "/projects" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -57,7 +60,7 @@ export interface RouteConfig {
 export const routes: RouteConfig[] = [
   {
     path: "/",
-    title: "Tattvam Urban Realty | Premium Real Estate, Investment & Loan Consultancy",
+    title: "Tattvam Urban Realty | Property & Financial Advisory",
     description:
       "Tattvam Urban Realty offers transparent property consultation, investment advisory and loan assistance — personal, end-to-end guidance for every real estate decision.",
     changeFreq: "weekly",
@@ -75,15 +78,15 @@ export const routes: RouteConfig[] = [
     path: "/services",
     title: "Our Services | Tattvam Urban Realty",
     description:
-      "Explore Tattvam Urban Realty's six core services — property consultation, investment advisory, mortgage & loan, business & project finance, doorstep loan consultancy and home loan assistance.",
+      "Explore Tattvam Urban Realty's services — buy property, sell property, commercial real estate and new launches.",
     changeFreq: "monthly",
     priority: 0.9,
   },
   {
     path: "/projects",
-    title: "Projects | Tattvam Urban Realty — Coming Soon",
+    title: "Brands | Tattvam Urban Realty",
     description:
-      "Our curated project listings are coming soon. Enquire now to be the first to know about new opportunities from Tattvam Urban Realty.",
+      "Tattvam Urban Realty works with Mumbai's leading developers — Oberoi Realty, Lodha, Kalpataru, Hiranandani, Wadhwa, Raheja, Sunteck and more.",
     changeFreq: "weekly",
     priority: 0.6,
   },

@@ -34,7 +34,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Our Services"
         title="Guidance for Every Step"
-        description="Six areas of support, each built on the same principle — clear, honest guidance you can rely on."
+        description="Four areas of support, each built on the same principle — clear, honest guidance you can rely on."
         breadcrumbLabel="Services"
         breadcrumbHref="/services"
       />

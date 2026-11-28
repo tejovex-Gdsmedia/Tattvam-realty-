@@ -16,7 +16,7 @@ export const processSteps: ProcessStep[] = [
     description:
       "Tell us what you're looking for — buying, investing, or financing — and we listen first.",
     image: "/media/process-1.jpg",
-    imageAlt: "Two people talking casually in a home entryway",
+    imageAlt: "A real estate advisor and client reviewing property details together over a laptop at a desk",
   },
   {
     number: "02",

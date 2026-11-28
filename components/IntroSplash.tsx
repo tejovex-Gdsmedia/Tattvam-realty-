@@ -101,8 +101,16 @@ export function IntroSplash() {
         }
       `}</style>
 
-      <div id="tattvam-intro" aria-hidden="true">
-        <img src="/logo.png" alt="" width={224} height={155} fetchPriority="high" />
+      {/* suppressHydrationWarning: the inline script below mutates this
+          node's className/style directly (adding "tattvam-intro-hide",
+          or setting display:none) entirely outside React. On a slow
+          hydration (exactly the condition this component exists to
+          survive), that mutation can land before React's hydration
+          pass finishes comparing this node, which otherwise logs a
+          "didn't match" warning — harmless (React just keeps the DOM's
+          version), but worth silencing since it's expected, not a bug. */}
+      <div id="tattvam-intro" aria-hidden="true" suppressHydrationWarning>
+        <img src="/tattwamlogo.png" alt="" width={1610} height={977} fetchPriority="high" />
         <p>The Essence of Real Estate</p>
         <button type="button" id="tattvam-intro-skip">
           Skip

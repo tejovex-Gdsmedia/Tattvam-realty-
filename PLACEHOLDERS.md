@@ -1,22 +1,24 @@
 # Placeholders to Replace Before Launch
 
-Every placeholder value lives in **`data/site.ts`** — that's the single
-source of truth the rest of the codebase imports from (`scripts/check-
-placeholders.ts` fails the build if one of these literal values is found
-hardcoded anywhere else). **Nothing below is a real fact, statistic,
-award, testimonial, years of experience, or RERA number** — all of it must
-be confirmed or supplied by the Tattvam Urban Realty team before launch.
+Most contact details below are now the client's real, supplied data —
+only the items still marked outstanding need anything further. Every
+value still lives in **`data/site.ts`**, the single source of truth the
+rest of the codebase imports from (`scripts/check-placeholders.ts` fails
+the build if an obvious placeholder pattern is found hardcoded anywhere
+else).
 
 ## Contact details — `data/site.ts`
 
-| Constant | Placeholder used | Used in |
+| Constant | Status | Used in |
 |---|---|---|
-| `PHONE_DISPLAY` / `PHONE_TEL` | `+91 00000 00000` | Header, Footer, StickyContactBar, Contact page, `lib/schema.ts` |
-| `WHATSAPP_NUMBER` | `910000000000` | StickyContactBar, Contact page |
-| `EMAIL` | `info@tattvamurbanrealty.com` | Footer, Contact page, `lib/schema.ts` |
-| `ADDRESS` | `Address line 1, City, State — PIN` | Footer, Contact page, `lib/schema.ts` |
-| `RERA_NUMBER` | `TODO — to be added once available` | Footer |
-| `SOCIAL_LINKS.facebook/instagram/linkedin` | empty strings (render as `#`) | Footer, Contact page |
+| `PHONE_DISPLAY` / `PHONE_TEL` (primary, +91 77339 59711) | real | Header, Footer, StickyContactBar, Contact page, `lib/schema.ts` |
+| `PHONE_DISPLAY_2` / `PHONE_TEL_2` (secondary, +91 97690 30033) | real | Footer, Contact page |
+| `WHATSAPP_NUMBER` / `WHATSAPP_NUMBER_2` | real | StickyContactBar, Contact page, `/projects` brand cards |
+| `EMAIL` | real | Footer, Contact page, `lib/schema.ts`, `/projects` brand cards |
+| `ADDRESS` | real | Footer, Contact page, `lib/schema.ts` |
+| `RERA_NUMBER` | **still outstanding** — `TODO — to be added once available` | Footer |
+| `SOCIAL_LINKS.facebook` / `.instagram` | real | Header/Footer/Contact (opens in a new tab) |
+| `SOCIAL_LINKS.linkedin` | **still outstanding** — empty string; Header/Footer/Contact simply omit the icon when empty, rather than linking to `#` | — |
 
 ## Domain
 
@@ -28,10 +30,8 @@ with the client, then update `NEXT_PUBLIC_SITE_URL` in `.env.local` (and
 
 ## Structured data (JSON-LD) — `lib/schema.ts`
 
-`realEstateAgentSchema()`'s `address` object has `streetAddress`,
-`addressLocality`, `addressRegion` and `postalCode` all marked `"TODO"` —
-replace with the real, structured address once available. `sameAs` (social
-profile URLs) is also empty pending `SOCIAL_LINKS`.
+`realEstateAgentSchema()`'s `address` object and `sameAs` (social profile
+URLs) now reflect the real, supplied data — nothing outstanding here.
 
 ## Founder / team details
 
@@ -47,14 +47,21 @@ roles and (optionally) photos are supplied.
   placeholder ID is baked into the code.
 - `NEXT_PUBLIC_GTM_ID` — GTM container ID (e.g. `GTM-XXXXXXX`).
 
-## Enquiry form webhook — `.env.local`
+## Enquiry form → Google Sheet — `.env.local`
 
-`ENQUIRY_WEBHOOK_URL` is empty by default. `app/api/enquiry/route.ts`
-validates every submission server-side; if this env var is unset, it only
-**logs** the enquiry to the server console and still returns success to
-the browser (so the UI is fully testable without it). Set it to an n8n or
-Pabbly Connect webhook URL before launch, or enquiries will not reach
-anyone.
+The "Send Enquiry" form now posts to `app/api/submit-enquiry/route.ts`,
+which appends each enquiry (Timestamp, Name, Phone, Email, Message) as a
+row to the client's Google Sheet. `GOOGLE_SHEETS_CLIENT_EMAIL` and
+`GOOGLE_SHEETS_PRIVATE_KEY` are empty by default — until a service account
+is created and shared on the sheet (see `.env.local.example` for the
+exact steps), submissions are only **logged** to the server console and
+still return success to the browser (so the UI is fully testable
+without it). `ENQUIRY_WEBHOOK_URL` still works too, as an *additional*
+forward (n8n/Pabbly) alongside the sheet — leave it empty if the sheet is
+the only destination needed.
+
+The older `app/api/enquiry/route.ts` (webhook-only) is no longer called
+by the form but was left in place rather than deleted.
 
 ## Hero background and other media
 
@@ -70,26 +77,25 @@ footage/photography once supplied; no animation code needs to change
 
 ## Logo source resolution
 
-`public/logo.png` is 224×155px. `components/Logo.tsx` renders it at
-36–56px tall across the header/footer/menu/intro-loader, which is well
-within that resolution even at 2x device-pixel-ratio (up to ~112px tall
-needed) — so no action is required. If the logo is ever needed
-significantly larger (e.g. a full-bleed intro splash), ask the client for
-a higher-resolution source file (SVG ideally, or a ≥600px-tall PNG) first.
+`public/tattwamlogo.png` is 1610×977px — `components/Logo.tsx` renders it
+at up to ~68px tall across the header/footer/menu/intro-loader, well
+within that resolution even at 2x device-pixel-ratio, so no action is
+required.
 
 ## Favicon
 
-`app/layout.tsx` points `icons.icon` at `/logo.png` directly (the real
-logo, not square). For crisper browser-tab rendering, generate a proper
-square favicon (32×32 / 512×512) from the logo and either add it as
+`app/layout.tsx` points `icons.icon` at `/tattwamlogo.png` directly (the
+real logo, not square). For crisper browser-tab rendering, generate a
+proper square favicon (32×32 / 512×512) from the logo and either add it as
 `app/icon.png` (Next.js serves it automatically) or update the `icons`
 entry.
 
 ## Project listings
 
-`/projects` is intentionally a "Coming Soon" placeholder with no project
-details, per the brief. Add real project content only once it is
-supplied.
+`/projects` ("Brands We Work With") now lists the real developer brands
+Tattvam partners with. The brand tiles are styled text cards, not fetched
+developer logos (those are third-party trademarks) — swap in the real
+developer logo image assets here if/when Tattvam is able to supply them.
 
 ## Legacy static site
 

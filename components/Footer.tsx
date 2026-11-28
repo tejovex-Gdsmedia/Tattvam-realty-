@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { services } from "@/data/services";
-import { NAV_LINKS, PHONE_DISPLAY, PHONE_TEL, EMAIL, ADDRESS, RERA_NUMBER, SOCIAL_LINKS } from "@/data/site";
+import { NAV_LINKS, PHONE_DISPLAY, PHONE_TEL, PHONE_DISPLAY_2, PHONE_TEL_2, EMAIL, ADDRESS, RERA_NUMBER, SOCIAL_LINKS } from "@/data/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -11,34 +11,35 @@ export function Footer() {
     <footer className="bg-brand-charcoal text-brand-on-dark-soft">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-10 md:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
         <div>
-          <Logo className="mb-4 h-11 lg:h-14" />
+          <Logo className="mb-4 h-12 lg:h-14" />
           <p className="max-w-xs text-brand-on-dark-soft">
             The Essence of Real Estate — transparent, personal and
             end-to-end guidance for property, investment and financing
             decisions.
           </p>
           <div className="mt-5 flex gap-3" aria-label="Social media links">
-            <a
-              href={SOCIAL_LINKS.facebook || "#"}
-              aria-label="Tattvam Urban Realty on Facebook (TODO: add real link)"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-gold-light/35"
-            >
-              <Facebook className="h-[18px] w-[18px] text-brand-gold-light" aria-hidden="true" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.instagram || "#"}
-              aria-label="Tattvam Urban Realty on Instagram (TODO: add real link)"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-gold-light/35"
-            >
-              <Instagram className="h-[18px] w-[18px] text-brand-gold-light" aria-hidden="true" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.linkedin || "#"}
-              aria-label="Tattvam Urban Realty on LinkedIn (TODO: add real link)"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-gold-light/35"
-            >
-              <Linkedin className="h-[18px] w-[18px] text-brand-gold-light" aria-hidden="true" />
-            </a>
+            {SOCIAL_LINKS.facebook && (
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tattvam Urban Realty on Facebook (opens in new tab)"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-gold-light/35 transition-colors hover:border-brand-gold-light/70"
+              >
+                <Facebook className="h-[18px] w-[18px] text-brand-gold-light" aria-hidden="true" />
+              </a>
+            )}
+            {SOCIAL_LINKS.instagram && (
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tattvam Urban Realty on Instagram (opens in new tab)"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-gold-light/35 transition-colors hover:border-brand-gold-light/70"
+              >
+                <Instagram className="h-[18px] w-[18px] text-brand-gold-light" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
 
@@ -76,10 +77,14 @@ export function Footer() {
           <ul className="flex flex-col gap-3">
             <li className="flex items-start gap-2">
               <Phone className="mt-0.5 h-[18px] w-[18px] flex-shrink-0 text-brand-gold-light" aria-hidden="true" />
-              <a href={`tel:${PHONE_TEL}`} className="hover:text-brand-gold-light">
-                {PHONE_DISPLAY}
-              </a>
-              <span className="sr-only">(placeholder — TODO)</span>
+              <div className="flex flex-col gap-1">
+                <a href={`tel:${PHONE_TEL}`} className="hover:text-brand-gold-light">
+                  {PHONE_DISPLAY}
+                </a>
+                <a href={`tel:${PHONE_TEL_2}`} className="hover:text-brand-gold-light">
+                  {PHONE_DISPLAY_2}
+                </a>
+              </div>
             </li>
             <li className="flex items-start gap-2">
               <Mail className="mt-0.5 h-[18px] w-[18px] flex-shrink-0 text-brand-gold-light" aria-hidden="true" />
@@ -89,8 +94,7 @@ export function Footer() {
             </li>
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-[18px] w-[18px] flex-shrink-0 text-brand-gold-light" aria-hidden="true" />
-              <span>{ADDRESS}</span>
-              <span className="sr-only">(placeholder — TODO)</span>
+              <span className="whitespace-pre-line">{ADDRESS}</span>
             </li>
           </ul>
         </div>

@@ -201,7 +201,7 @@ just theoretical):
 
 | Page | Title | Canonical | H1 count |
 |---|---|---|---|
-| `/` | Tattvam Urban Realty \| Premium Real Estate, Investment & Loan Consultancy | `https://tattvamurbanrealty.com` | 1 |
+| `/` | Tattvam Urban Realty \| Property & Financial Advisory | `https://tattvamurbanrealty.com` | 1 |
 | `/about` | About Us \| Tattvam Urban Realty — The Essence of Real Estate | `.../about` | 1 |
 | `/services` | Our Services \| Tattvam Urban Realty | `.../services` | 1 |
 | `/projects` | Projects \| Tattvam Urban Realty — Coming Soon | `.../projects` | 1 |

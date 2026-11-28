@@ -3,13 +3,10 @@ import {
   BRAND_NAME,
   PHONE_TEL,
   EMAIL,
-  ADDRESS,
+  SOCIAL_LINKS,
 } from "@/data/site";
 
 // ─── RealEstateAgent / LocalBusiness ──────────────────────────────────────
-// TODO: streetAddress/locality/region/postalCode are placeholders — see
-// PLACEHOLDERS.md. Replace once the client confirms the real office
-// address, then remove this TODO.
 
 export function realEstateAgentSchema() {
   return {
@@ -17,23 +14,18 @@ export function realEstateAgentSchema() {
     "@type": "RealEstateAgent",
     name: BRAND_NAME,
     url: SITE_URL,
-    image: `${SITE_URL}/logo.png`,
+    image: `${SITE_URL}/tattwamlogo.png`,
     telephone: PHONE_TEL,
     email: EMAIL,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "TODO",
-      addressLocality: "TODO",
-      addressRegion: "TODO",
-      postalCode: "TODO",
+      streetAddress: "39/40, Rajwadi, Jambli Galli, Near Jain Mandir, Borivali West",
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
+      postalCode: "400092",
       addressCountry: "IN",
-      // Human-readable placeholder address kept for reference until the
-      // structured fields above are filled in.
-      description: ADDRESS,
     },
-    sameAs: [
-      // TODO: add verified social profile URLs
-    ],
+    sameAs: [SOCIAL_LINKS.facebook, SOCIAL_LINKS.instagram, SOCIAL_LINKS.linkedin].filter(Boolean),
   };
 }
 

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Eye, HeartHandshake, ShieldCheck } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { getRoute } from "@/data/site";
 import { AboutHero } from "@/components/AboutHero";
+import { Logo } from "@/components/Logo";
 import { SectionReveal } from "@/components/SectionReveal";
 import { CTABand } from "@/components/CTABand";
 
@@ -79,15 +79,9 @@ export default function AboutPage() {
           <SectionReveal
             delay={0.15}
             direction="right"
-            className="group relative h-72 overflow-hidden rounded-md md:h-96"
+            className="group relative flex h-72 items-center justify-center overflow-hidden rounded-md bg-white md:h-96"
           >
-            <Image
-              src="/media/about.jpg"
-              alt="Two advisors reviewing documents and financial charts together"
-              fill
-              sizes="(min-width: 768px) 45vw, 100vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
+            <Logo className="w-[min(280px,60%)] transition-transform duration-700 ease-out group-hover:scale-105" />
           </SectionReveal>
         </div>
       </section>
@@ -127,10 +121,10 @@ export default function AboutPage() {
             <div className="gradient-border-spin rounded-md p-8">
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-text">Our Vision</p>
               <div className="mb-3 h-px w-[72px] bg-gradient-to-r from-brand-gold-dark via-brand-gold to-transparent" />
-              <h2 className="font-display text-2xl text-brand-ink">A Trusted Name in Real Estate Guidance</h2>
+              <h2 className="font-display text-2xl text-brand-ink">Mumbai&rsquo;s Most Trusted Real Estate Partner</h2>
               <p className="mt-3 text-brand-ink-soft">
-                To be a trusted, transparent guide for anyone navigating property, investment and
-                financing decisions — known for clarity rather than pressure.
+                To be Mumbai&rsquo;s most trusted real estate partner — guiding every client from first
+                enquiry to final handover with clarity, integrity, and expertise.
               </p>
             </div>
           </SectionReveal>
@@ -138,10 +132,11 @@ export default function AboutPage() {
             <div className="gradient-border-spin rounded-md p-8">
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-text">Our Mission</p>
               <div className="mb-3 h-px w-[72px] bg-gradient-to-r from-brand-gold-dark via-brand-gold to-transparent" />
-              <h2 className="font-display text-2xl text-brand-ink">Guiding You With Honesty and Care</h2>
+              <h2 className="font-display text-2xl text-brand-ink">Simplifying Real Estate Decisions</h2>
               <p className="mt-3 text-brand-ink-soft">
-                To support every client with honest advice, personal attention, and complete
-                guidance — from the first question to the final step.
+                To simplify real estate decisions for homebuyers, investors, and businesses by providing
+                honest consultation, curated project options, and end-to-end support — so every client
+                finds the right property at the right value.
               </p>
             </div>
           </SectionReveal>

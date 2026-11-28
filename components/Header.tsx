@@ -7,16 +7,13 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
-import { Modal } from "./Modal";
-import { EnquiryForm } from "./EnquiryForm";
-import { NAV_LINKS } from "@/data/site";
+import { NAV_LINKS, WHATSAPP_URL } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const topLineRef = useRef<HTMLSpanElement>(null);
   const bottomLineRef = useRef<HTMLSpanElement>(null);
@@ -69,7 +66,7 @@ export function Header() {
           <Link href="/" aria-label="Tattvam Urban Realty — Home" className="flex flex-shrink-0 items-center gap-3">
             <Logo
               priority
-              className={cn("transition-all duration-300", scrolled ? "h-9 lg:h-11" : "h-10 lg:h-14")}
+              className={cn("transition-all duration-300", scrolled ? "h-10 lg:h-12" : "h-11 lg:h-14")}
             />
           </Link>
 
@@ -92,13 +89,14 @@ export function Header() {
             })}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-shine relative hidden flex-shrink-0 overflow-hidden rounded-sm bg-gold-gradient px-6 py-3 text-sm font-semibold uppercase tracking-wide text-brand-charcoal shadow-[0_10px_26px_rgba(154,116,32,0.25)] transition-transform hover:-translate-y-0.5 lg:inline-flex"
           >
             Book a Consultation
-          </button>
+          </a>
 
           <button
             ref={toggleRef}
@@ -115,20 +113,7 @@ export function Header() {
         </div>
       </header>
 
-      <MobileMenu
-        open={menuOpen}
-        pathname={pathname}
-        onClose={() => setMenuOpen(false)}
-        onBookClick={() => setModalOpen(true)}
-      />
-
-      <Modal open={modalOpen} onClose={() => setModalOpen(false)} titleId="enquiry-modal-title">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-text">Quick Enquiry</p>
-        <h2 id="enquiry-modal-title" className="mb-6 mt-1 font-display text-2xl text-brand-ink">
-          Book a Consultation
-        </h2>
-        <EnquiryForm variant="compact" formId="modal-enquiry-form" />
-      </Modal>
+      <MobileMenu open={menuOpen} pathname={pathname} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

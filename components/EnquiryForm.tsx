@@ -89,7 +89,7 @@ export function EnquiryForm({ variant = "full", formId = "enquiry-form" }: Enqui
 
     setStatus("submitting");
     try {
-      const res = await fetch("/api/enquiry", {
+      const res = await fetch("/api/submit-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(input),

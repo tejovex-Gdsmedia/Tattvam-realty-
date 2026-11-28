@@ -4,9 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatedTestimonials, type Testimonial } from "@/components/ui/animated-testimonials";
 import { services } from "@/data/services";
 
-/** Presents the six services — in their existing `data/services.ts` order
+/** Presents the four services — in their existing `data/services.ts` order
  * and wording — through the "Animated Testimonials" component, repurposed
- * here as a service showcase rather than customer testimonials.
+ * here as a service showcase rather than customer testimonials. Each card
+ * shows the service's icon (there are no per-service photos) rather than
+ * a photo.
  *
  * Other parts of the site (`Footer.tsx`) link to `/services#<slug>`
  * expecting to land on a specific service — this renders one zero-height
@@ -21,8 +23,7 @@ export function ServicesShowcase() {
         quote: service.description,
         name: service.name,
         designation: service.summary,
-        src: service.image,
-        alt: service.imageAlt,
+        icon: service.icon,
       })),
     []
   );

@@ -31,7 +31,7 @@ export default function HomePage() {
               <span className="inline-block h-px w-7 bg-brand-gold-dark" />
             </p>
             <h2 className="font-display text-[clamp(1.9rem,3.6vw,2.7rem)] text-brand-ink">
-              Six Ways We Guide You
+              Four Ways We Guide You
             </h2>
             <p className="mt-3 text-lg text-brand-ink-soft">
               Every service is built around clarity and trust — so you always know where you stand.

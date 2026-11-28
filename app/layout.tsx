@@ -8,7 +8,6 @@ import { Footer } from "@/components/Footer";
 import { StickyContactBar } from "@/components/StickyContactBar";
 import { PageTransition } from "@/components/PageTransition";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { CustomCursor } from "@/components/CustomCursor";
 import { IntroSplash } from "@/components/IntroSplash";
 import { JsonLd } from "@/components/JsonLd";
 import { realEstateAgentSchema, websiteSchema } from "@/lib/schema";
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
   description:
     "Tattvam Urban Realty offers transparent property consultation, investment advisory and loan assistance — personal, end-to-end guidance for every real estate decision.",
   icons: {
-    icon: "/logo.png",
+    icon: "/tattwamlogo.png",
   },
 };
 
@@ -48,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${montserrat.variable}`}>
       <head>
-        <link rel="preload" as="image" href="/logo.png" fetchPriority="high" />
+        <link rel="preload" as="image" href="/tattwamlogo.png" fetchPriority="high" />
         <JsonLd data={[realEstateAgentSchema(), websiteSchema()]} />
 
         {gaId && (
@@ -88,7 +87,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <MotionConfig reducedMotion="user">
           <SmoothScroll />
-          <CustomCursor />
           <a
             href="#main"
             className="fixed left-4 top-4 z-[1000] -translate-y-20 rounded-sm bg-brand-charcoal px-5 py-3 text-white transition-transform focus:translate-y-0"

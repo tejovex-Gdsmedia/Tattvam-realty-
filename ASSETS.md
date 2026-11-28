@@ -34,7 +34,7 @@ folder outside the repo if you want to keep the uncompressed original.
 
 | File | Step | Source |
 |---|---|---|
-| `public/media/process-1.jpg` | Share Your Need | https://www.pexels.com/photo/6643011/ |
+| `public/media/process-1.jpg` | Share Your Need | https://www.pexels.com/photo/8292840/ |
 | `public/media/process-2.jpg` | Get Expert Guidance | https://www.pexels.com/photo/8815870/ |
 | `public/media/process-3.jpg` | Move Ahead Confidently | https://www.pexels.com/photo/33175650/ |
 
@@ -65,7 +65,39 @@ abstraction doesn't support. Same reasoning as the hero `<video>` tag above.
 
 All six resized to 1200px wide and re-compressed with ffmpeg (`-q:v 4`,
 roughly equivalent to ~80% JPEG quality) — originals ranged 160–430KB,
-all now 57–112KB.
+all now 57–112KB. (Services switched from photos to icons — see the
+SERVICES section below; these six files are no longer referenced by any
+page, kept only for reference/history.)
+
+## Developer brand logos (`/projects` — "Brands")
+
+Each file below is that developer's **own trademarked logo**, downloaded
+directly from their official website (not a stock asset, not Tattvam's
+property) — used here only to show a genuine business partnership/referral
+relationship, the same way any real estate channel-partner page would.
+Swap any of these for a higher-resolution or updated file the developer
+supplies directly, and remove a brand's tile entirely if Tattvam's actual
+relationship with them changes.
+
+| File | Brand | Source |
+|---|---|---|
+| `public/media/brands/oberoi-realty.svg` | Oberoi Realty | https://www.oberoirealty.com |
+| `public/media/brands/lodha.svg` | Lodha | https://www.lodhagroup.com |
+| `public/media/brands/kalpataru.svg` | Kalpataru | https://www.kalpataru.com |
+| `public/media/brands/hiranandani.png` | Hiranandani Group | https://www.hiranandani.com |
+| `public/media/brands/wadhwa.png` | The Wadhwa Group | https://www.thewadhwagroup.com |
+| `public/media/brands/k-raheja-corp.png` | K Raheja Corp | https://www.krahejacorp.com |
+| `public/media/brands/sunteck.svg` | Sunteck Realty | https://www.sunteckindia.com (recoloured from white to `#1A1A1A` so the wordmark reads on our white card — the source file is a reversed/dark-background variant; shape/content unchanged) |
+| `public/media/brands/lt-realty.webp` | L&T Emerald Isle (L&T Realty's own corporate logo — Emerald Isle is one of their projects, not a separate brand with its own mark) | https://www.lntrealty.com |
+
+**"BGS" has no logo file.** Several unrelated companies use that name
+(a Chennai developer, an unrelated Bangalore "BGS Properties," etc.) and
+none of them could be confidently matched to the Mumbai developer Tattvam
+actually partners with — so the brand tile shows text only, rather than
+risk attaching the wrong company's trademark. Confirm the exact legal
+entity with Tattvam and add `public/media/brands/bgs.<ext>` (plus the
+`logo`/`logoAlt` fields in `app/projects/page.tsx`'s `BRANDS` array) once
+known.
 
 ## How these are served
 

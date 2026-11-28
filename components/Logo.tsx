@@ -10,10 +10,10 @@ interface LogoProps {
 export function Logo({ className, priority = false }: LogoProps) {
   return (
     <Image
-      src="/logo.png"
+      src="/tattwamlogo.png"
       alt="Tattvam Urban Realty logo"
-      width={224}
-      height={155}
+      width={1610}
+      height={977}
       priority={priority}
       quality={100}
       className={cn("w-auto", className)}

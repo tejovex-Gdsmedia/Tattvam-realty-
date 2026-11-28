@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { gsap, SplitText } from "@/lib/gsap";
 import { GSAP_EASE, GSAP_EASE_SIGNATURE } from "@/lib/animations";
+import { WHATSAPP_URL } from "@/data/site";
 
 /** Real background video (see ASSETS.md for source/licence) — muted,
  * looping, compressed, with a poster frame so something is always visible
@@ -61,13 +62,10 @@ export function Hero() {
   const scrollCueRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const screen1Ref = useRef<HTMLDivElement>(null);
-  const screen2Ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const mm = gsap.matchMedia();
 
       // ---- Load-in: plays once, immediately, on every breakpoint ----
       // (not scroll-linked — "stagger in on load" per the brief).
@@ -101,39 +99,7 @@ export function Hero() {
         );
       }
 
-      if (reduceMotion) {
-        return () => split?.revert();
-      }
-
-      // ---- Desktop only: pinned, scrubbed two-screen hero ----
-      mm.add("(min-width: 1024px)", () => {
-        if (!sectionRef.current || !screen1Ref.current || !screen2Ref.current) return;
-
-        gsap.set(screen2Ref.current, { position: "absolute", inset: 0, opacity: 0 });
-
-        const scrubTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "+=100%",
-            scrub: 1,
-            pin: true,
-          },
-        });
-
-        scrubTl
-          .to(screen1Ref.current, { opacity: 0, y: -40, duration: 1 }, 0)
-          .to(screen2Ref.current, { opacity: 1, duration: 0.6 }, 0.35)
-          .from(screen2Ref.current.querySelectorAll("[data-screen2-item]"), { opacity: 0, y: 24, stagger: 0.12, duration: 0.6 }, 0.45)
-          .to(screen2Ref.current, { opacity: 0, duration: 0.4 }, 0.85);
-
-        return () => scrubTl.scrollTrigger?.kill();
-      });
-
-      return () => {
-        split?.revert();
-        mm.revert();
-      };
+      return () => split?.revert();
     },
     { scope: sectionRef }
   );
@@ -164,12 +130,14 @@ export function Hero() {
           </p>
 
           <div ref={ctaRef} className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-shine relative overflow-hidden rounded-sm bg-gold-gradient px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-brand-charcoal shadow-[0_10px_26px_rgba(154,116,32,0.25)] transition-transform hover:-translate-y-0.5"
             >
               Book a Consultation
-            </Link>
+            </a>
             <Link
               href="/services"
               className="rounded-sm border border-brand-gold-light/50 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-brand-on-dark transition-colors hover:border-brand-gold hover:bg-brand-gold/10"
@@ -177,21 +145,6 @@ export function Hero() {
               Our Services
             </Link>
           </div>
-        </div>
-
-        {/* "Screen 2" of the desktop pinned sequence — hidden below lg,
-            where the hero is just the simple load-in above. */}
-        <div ref={screen2Ref} className="mx-auto hidden max-w-xl lg:block">
-          <p data-screen2-item className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-light">
-            Timeless Elegance
-          </p>
-          <h2 data-screen2-item className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.6rem)] text-white">
-            Guidance that outlasts the transaction.
-          </h2>
-          <p data-screen2-item className="mx-auto mt-4 max-w-md text-brand-on-dark-soft">
-            Every decision, handled with the same care from the first
-            conversation to the last signature.
-          </p>
         </div>
       </div>
 
