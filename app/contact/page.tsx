@@ -161,6 +161,23 @@ export default function ContactPage() {
             <EnquiryForm variant="full" formId="contact-form" />
           </SectionReveal>
         </div>
+
+        <div className="mx-auto mt-10 max-w-7xl px-5 sm:px-10">
+          <SectionReveal delay={0.15}>
+            <h2 className="mb-4 font-display text-2xl text-brand-ink">Find Us</h2>
+            <div className="overflow-hidden rounded-md border border-brand-charcoal/10">
+              <iframe
+                src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS.replace(/\n/g, ", "))}&output=embed`}
+                width="100%"
+                height={300}
+                style={{ border: 0, display: "block" }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Tattvam Urban Realty location on Google Maps"
+              />
+            </div>
+          </SectionReveal>
+        </div>
       </section>
     </>
   );

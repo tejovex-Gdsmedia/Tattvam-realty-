@@ -7,8 +7,7 @@ import { services } from "@/data/services";
 /** Presents the four services — in their existing `data/services.ts` order
  * and wording — through the "Animated Testimonials" component, repurposed
  * here as a service showcase rather than customer testimonials. Each card
- * shows the service's icon (there are no per-service photos) rather than
- * a photo.
+ * shows a relevant real estate photo (`data/services.ts`'s `image`).
  *
  * Other parts of the site (`Footer.tsx`) link to `/services#<slug>`
  * expecting to land on a specific service — this renders one zero-height
@@ -23,7 +22,8 @@ export function ServicesShowcase() {
         quote: service.description,
         name: service.name,
         designation: service.summary,
-        icon: service.icon,
+        src: service.image,
+        alt: service.imageAlt,
       })),
     []
   );

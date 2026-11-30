@@ -32,7 +32,7 @@ export function IntroSplash() {
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          background: #1A1A1A;
+          background: #ffffff;
           opacity: 1;
           transition: opacity 0.5s ease;
           animation: tattvamIntroAutoHide 0.01s linear 2.3s forwards;
@@ -54,7 +54,9 @@ export function IntroSplash() {
           font-size: 11px;
           letter-spacing: 0.3em;
           text-transform: uppercase;
-          color: #E8CF86;
+          /* gold-text (#7A5B1A) — the WCAG-AA-safe gold for small text on a
+             light background; see CLAUDE.md: gold-light/gold would fail AA here. */
+          color: #7A5B1A;
           font-family: system-ui, sans-serif;
           opacity: 0;
           animation: tattvamIntroFade 0.6s ease 0.9s forwards;
@@ -70,12 +72,12 @@ export function IntroSplash() {
           font-weight: 600;
           letter-spacing: 0.18em;
           text-transform: uppercase;
-          color: #C9C6BC;
+          color: #4A4A48;
           cursor: pointer;
           padding: 8px;
         }
         #tattvam-intro-skip:hover {
-          color: #E8CF86;
+          color: #7A5B1A;
         }
         @keyframes tattvamIntroWipe {
           to {

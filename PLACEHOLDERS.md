@@ -50,15 +50,15 @@ roles and (optionally) photos are supplied.
 ## Enquiry form → Google Sheet — `.env.local`
 
 The "Send Enquiry" form now posts to `app/api/submit-enquiry/route.ts`,
-which appends each enquiry (Timestamp, Name, Phone, Email, Message) as a
-row to the client's Google Sheet. `GOOGLE_SHEETS_CLIENT_EMAIL` and
-`GOOGLE_SHEETS_PRIVATE_KEY` are empty by default — until a service account
-is created and shared on the sheet (see `.env.local.example` for the
-exact steps), submissions are only **logged** to the server console and
-still return success to the browser (so the UI is fully testable
-without it). `ENQUIRY_WEBHOOK_URL` still works too, as an *additional*
-forward (n8n/Pabbly) alongside the sheet — leave it empty if the sheet is
-the only destination needed.
+which forwards each enquiry (Name, Phone, Email, Message) as a POST
+request to a Google Apps Script Web App URL, configured via
+`GOOGLE_SHEETS_SCRIPT_URL` in `.env.local`. That script appends the row
+to the client's Google Sheet. `GOOGLE_SHEETS_SCRIPT_URL` is empty by
+default — until it's set, submissions are only **logged** to the server
+console and still return success to the browser (so the UI is fully
+testable without it). `ENQUIRY_WEBHOOK_URL` still works too, as an
+*additional* forward (n8n/Pabbly) alongside the sheet — leave it empty
+if the sheet is the only destination needed.
 
 The older `app/api/enquiry/route.ts` (webhook-only) is no longer called
 by the form but was left in place rather than deleted.

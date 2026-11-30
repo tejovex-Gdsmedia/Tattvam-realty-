@@ -82,6 +82,7 @@ export function EnquiryForm({ variant = "full", formId = "enquiry-form" }: Enqui
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (status === "submitting") return;
     const input: EnquiryInput = { name, phone, email, service, message, company };
     const validation = validateEnquiry(input);
     setErrors(validation);

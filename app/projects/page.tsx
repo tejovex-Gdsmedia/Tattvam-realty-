@@ -31,7 +31,7 @@ const BRANDS: Brand[] = [
   { name: "Wadhwa", logo: "/media/brands/wadhwa.png", logoAlt: "The Wadhwa Group logo" },
   { name: "Raheja", logo: "/media/brands/k-raheja-corp.png", logoAlt: "K Raheja Corp logo" },
   { name: "Sunteck", logo: "/media/brands/sunteck.svg", logoAlt: "Sunteck Realty logo" },
-  { name: "BGS" },
+  { name: "DGS Group", logo: "/media/brands/dgs-group.webp", logoAlt: "DGS Group Builders & Developers logo" },
   { name: "L&T Emerald Isle", logo: "/media/brands/lt-realty.webp", logoAlt: "L&T Realty logo" },
 ];
 

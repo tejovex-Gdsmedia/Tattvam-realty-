@@ -1,51 +1,5 @@
 import { NextResponse } from "next/server";
-import crypto from "crypto";
 import { validateEnquiry, type EnquiryInput } from "@/lib/validators";
-
-// The sheet from https://docs.google.com/spreadsheets/d/15ymhRVqpf4SnDxCwNtv-_1M887C_a3JZIuLdrDKqCLI/edit?gid=0
-const SHEET_ID = "15ymhRVqpf4SnDxCwNtv-_1M887C_a3JZIuLdrDKqCLI";
-
-function base64url(input: Buffer | string) {
-  return Buffer.from(input)
-    .toString("base64")
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/, "");
-}
-
-/** Exchanges the service account's signed JWT for a short-lived access
- * token (OAuth2 "service account" / "JWT bearer" flow) — no `googleapis`
- * dependency needed, just `crypto` (RS256 signing) and `fetch`. */
-async function getGoogleAccessToken(clientEmail: string, privateKey: string): Promise<string> {
-  const header = { alg: "RS256", typ: "JWT" };
-  const now = Math.floor(Date.now() / 1000);
-  const claims = {
-    iss: clientEmail,
-    scope: "https://www.googleapis.com/auth/spreadsheets",
-    aud: "https://oauth2.googleapis.com/token",
-    iat: now,
-    exp: now + 3600,
-  };
-
-  const unsigned = `${base64url(JSON.stringify(header))}.${base64url(JSON.stringify(claims))}`;
-  const signature = crypto.sign("RSA-SHA256", Buffer.from(unsigned), privateKey);
-  const jwt = `${unsigned}.${base64url(signature)}`;
-
-  const res = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: jwt,
-    }),
-  });
-
-  if (!res.ok) {
-    throw new Error(`Google token request failed: ${res.status} ${await res.text()}`);
-  }
-  const data = (await res.json()) as { access_token: string };
-  return data.access_token;
-}
 
 export async function POST(request: Request) {
   let body: Partial<EnquiryInput>;
@@ -72,38 +26,29 @@ export async function POST(request: Request) {
   const email = body.email?.trim() ?? "";
   const message = body.message?.trim() ?? "";
 
-  const clientEmail = process.env.GOOGLE_SHEETS_CLIENT_EMAIL;
-  const privateKey = process.env.GOOGLE_SHEETS_PRIVATE_KEY?.replace(/\\n/g, "\n");
-  const tabName = process.env.GOOGLE_SHEETS_TAB_NAME || "Sheet1";
+  const scriptUrl = process.env.GOOGLE_SHEETS_SCRIPT_URL;
 
-  if (clientEmail && privateKey) {
+  if (scriptUrl) {
     try {
-      const accessToken = await getGoogleAccessToken(clientEmail, privateKey);
-      const range = `${tabName}!A:E`;
-      const appendUrl = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(range)}:append?valueInputOption=USER_ENTERED`;
-
-      const sheetRes = await fetch(appendUrl, {
+      const sheetRes = await fetch(scriptUrl, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ values: [[timestamp, name, phone, email, message]] }),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ name, phone, email, message }),
       });
 
       if (!sheetRes.ok) {
-        console.error("Google Sheets append failed:", sheetRes.status, await sheetRes.text());
+        console.error("Google Sheets script responded with", sheetRes.status, await sheetRes.text());
         return NextResponse.json({ error: "Could not deliver enquiry." }, { status: 502 });
       }
     } catch (err) {
-      console.error("Google Sheets append error:", err);
+      console.error("Google Sheets script request failed:", err);
       return NextResponse.json({ error: "Could not deliver enquiry." }, { status: 502 });
     }
   } else {
-    // TODO: set GOOGLE_SHEETS_CLIENT_EMAIL / GOOGLE_SHEETS_PRIVATE_KEY in
-    // .env.local (see .env.local.example) — until then, enquiries are only
-    // logged here and are NOT written to the Google Sheet.
-    console.log("New enquiry (GOOGLE_SHEETS_* env vars not set):", { timestamp, name, phone, email, message });
+    // TODO: set GOOGLE_SHEETS_SCRIPT_URL in .env.local (see
+    // .env.local.example) — until then, enquiries are only logged here
+    // and are NOT written to the Google Sheet.
+    console.log("New enquiry (GOOGLE_SHEETS_SCRIPT_URL not set):", { timestamp, name, phone, email, message });
   }
 
   // Preserve the existing webhook-forward behaviour (n8n/Pabbly), if configured.

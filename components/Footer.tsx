@@ -11,7 +11,9 @@ export function Footer() {
     <footer className="bg-brand-charcoal text-brand-on-dark-soft">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-10 md:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
         <div>
-          <Logo className="mb-4 h-12 lg:h-14" />
+          <div className="mb-4 inline-block rounded-sm bg-white p-3">
+            <Logo className="h-12 lg:h-14" />
+          </div>
           <p className="max-w-xs text-brand-on-dark-soft">
             The Essence of Real Estate — transparent, personal and
             end-to-end guidance for property, investment and financing

@@ -89,15 +89,14 @@ relationship with them changes.
 | `public/media/brands/k-raheja-corp.png` | K Raheja Corp | https://www.krahejacorp.com |
 | `public/media/brands/sunteck.svg` | Sunteck Realty | https://www.sunteckindia.com (recoloured from white to `#1A1A1A` so the wordmark reads on our white card — the source file is a reversed/dark-background variant; shape/content unchanged) |
 | `public/media/brands/lt-realty.webp` | L&T Emerald Isle (L&T Realty's own corporate logo — Emerald Isle is one of their projects, not a separate brand with its own mark) | https://www.lntrealty.com |
+| `public/media/brands/dgs-group.webp` | DGS Group Builders & Developers | Supplied directly by the client — previously listed as a text-only "BGS" tile (see below) until the client confirmed the exact developer and provided its logo. |
 
-**"BGS" has no logo file.** Several unrelated companies use that name
-(a Chennai developer, an unrelated Bangalore "BGS Properties," etc.) and
-none of them could be confidently matched to the Mumbai developer Tattvam
-actually partners with — so the brand tile shows text only, rather than
-risk attaching the wrong company's trademark. Confirm the exact legal
-entity with Tattvam and add `public/media/brands/bgs.<ext>` (plus the
-`logo`/`logoAlt` fields in `app/projects/page.tsx`'s `BRANDS` array) once
-known.
+Previously, this brand tile showed text only ("BGS") rather than guessing
+between several unrelated companies using that name (a Chennai developer,
+an unrelated Bangalore "BGS Properties," etc.) that couldn't be
+confidently matched to the Mumbai developer Tattvam actually partners
+with. The client has since confirmed it's DGS Group Builders & Developers
+and supplied their logo directly, so the tile now uses that.
 
 ## How these are served
 

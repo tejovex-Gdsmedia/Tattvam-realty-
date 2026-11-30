@@ -38,7 +38,8 @@ clarity and honesty over a hurried transaction.
 Exactly these five pages. **Do not** add a blog, FAQ-as-its-own-page, or
 extra service detail pages unless asked — the Services page covers all
 four services via the animated card-stack carousel (`ServicesShowcase`/
-`AnimatedTestimonials`, icon-based instead of photo-based) with anchors.
+`AnimatedTestimonials`, each card showing a real estate photo from
+`data/services.ts`'s `image` field) with anchors.
 `/projects` ("Brands") shows the developer brands Tattvam works with, not
 a "Coming Soon" placeholder.
 
@@ -130,8 +131,8 @@ a "Coming Soon" placeholder.
   or team/founder bios
 - `/projects` ("Brands") lists the real developer brands Tattvam
   partners with, each with WhatsApp + email inquiry CTAs and that
-  developer's own logo (fetched from their official site — see
-  ASSETS.md), except "BGS" (ambiguous — text tile only, see ASSETS.md)
+  developer's own logo (fetched from their official site, or supplied
+  directly by the client — see ASSETS.md)
 - The RERA number is still a genuine placeholder (`data/site.ts`'s
   `RERA_NUMBER`) — everything else in that file (phone, WhatsApp, email,
   address, social links) is now the client's real, supplied data. Any
