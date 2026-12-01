@@ -59,7 +59,9 @@ a "Coming Soon" placeholder.
   Motion is kept, but scoped to simple mount/exit (the modal, the
   enquiry-form success state) and page-to-page transitions — never for
   scroll-driven or pinned effects. No jQuery.
-- `next/font` for Cormorant Garamond (headings) and Montserrat (body)
+- `next/font/local` (self-hosted, see ASSETS.md) for Cormorant Garamond
+  (headings) and Montserrat (body) — not `next/font/google`, since some
+  build hosts can't reach Google's font servers at build time
 - `"use client"` only for interactive components (menu, modal, accordion,
   form, scroll-reveal wrapper) — every page is server-rendered by
   default, with real content in the initial HTML

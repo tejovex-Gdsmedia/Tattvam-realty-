@@ -98,6 +98,27 @@ confidently matched to the Mumbai developer Tattvam actually partners
 with. The client has since confirmed it's DGS Group Builders & Developers
 and supplied their logo directly, so the tile now uses that.
 
+## Fonts (`app/fonts/`)
+
+| File | Font | Source |
+|---|---|---|
+| `app/fonts/cormorant-garamond-variable.woff2` | Cormorant Garamond (headings), weights 500–700, latin subset | Google Fonts (fonts.gstatic.com) |
+| `app/fonts/montserrat-variable.woff2` | Montserrat (body), weights 400–700, latin subset | Google Fonts (fonts.gstatic.com) |
+
+Self-hosted via `next/font/local` in `app/layout.tsx`, rather than
+`next/font/google`. Some build hosts (seen on this project's Hostinger
+build) can't reach `fonts.googleapis.com`/`fonts.gstatic.com` at build
+time, which crashes the Google font loader with "Cannot read properties
+of null (reading '1')" — bundling the files directly removes that
+dependency, and also drops one round-trip at request time. Both files
+are variable fonts (Google serves one `.woff2` per subset covering a
+weight range, not one per discrete weight), so `next/font/local`'s
+`weight: "<min> <max>"` range syntax covers the weights actually used.
+To update either font (e.g. a wider weight range or another subset), use
+the same `curl -A "Mozilla/5.0" "https://fonts.googleapis.com/css2?family=<Font>:wght@<weights>&display=swap"`
+CSS2 request, take the one `@font-face` block commented `/* latin */`,
+and download its `src` URL.
+
 ## How these are served
 
 Every image goes through `next/image` (automatic AVIF/WebP negotiation,

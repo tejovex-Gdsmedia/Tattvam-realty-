@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
@@ -13,18 +13,23 @@ import { JsonLd } from "@/components/JsonLd";
 import { realEstateAgentSchema, websiteSchema } from "@/lib/schema";
 import { SITE_URL, BRAND_NAME, TAGLINE } from "@/data/site";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+// Self-hosted (next/font/local) rather than next/font/google — some
+// hosts' build environments can't reach Google Fonts at build time
+// (the Google loader then fails with "Cannot read properties of null"),
+// so these variable woff2 files (latin subset, weight axis covering the
+// range below) are bundled directly instead. See ASSETS.md.
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-variable.woff2",
+  weight: "500 600 700",
   variable: "--font-cormorant",
   display: "swap",
-  weight: ["500", "600", "700"],
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
+const montserrat = localFont({
+  src: "./fonts/montserrat-variable.woff2",
+  weight: "400 500 600 700",
   variable: "--font-montserrat",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
