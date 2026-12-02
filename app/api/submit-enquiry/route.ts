@@ -24,6 +24,7 @@ export async function POST(request: Request) {
   const name = body.name?.trim() ?? "";
   const phone = body.phone?.trim() ?? "";
   const email = body.email?.trim() ?? "";
+  const service = body.service?.trim() ?? "";
   const message = body.message?.trim() ?? "";
 
   const scriptUrl = process.env.GOOGLE_SHEETS_SCRIPT_URL;
@@ -33,7 +34,7 @@ export async function POST(request: Request) {
       const sheetRes = await fetch(scriptUrl, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ name, phone, email, message }),
+        body: new URLSearchParams({ name, phone, email, service, message }),
       });
 
       if (!sheetRes.ok) {
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
     // TODO: set GOOGLE_SHEETS_SCRIPT_URL in .env.local (see
     // .env.local.example) — until then, enquiries are only logged here
     // and are NOT written to the Google Sheet.
-    console.log("New enquiry (GOOGLE_SHEETS_SCRIPT_URL not set):", { timestamp, name, phone, email, message });
+    console.log("New enquiry (GOOGLE_SHEETS_SCRIPT_URL not set):", { timestamp, name, phone, email, service, message });
   }
 
   // Preserve the existing webhook-forward behaviour (n8n/Pabbly), if configured.
